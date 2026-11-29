@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentinel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sentinel</h1>
+  <span id="platform" class="muted"></span>
+  <span id="drybadge" class="badge hidden">DRY RUN</span>
+  <span id="overall" class="pill">...</span>
+</header>
+
+<section id="banner" class="banner">Collecting data...</section>
+
+<section>
+  <h2>Health &amp; trajectory</h2>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section>
+  <h2>Offending processes <span class="muted small">(sustained CPU or growing memory)</span></h2>
+  <div id="offenders"></div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Top applications</h2>
+    <table id="apps"><thead><tr><th>App</th><th>Procs</th><th>CPU %</th><th>Memory MB</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div>
+    <h2>Action log</h2>
+    <ul id="audit" class="audit"></ul>
+  </div>
+</section>
+
+<footer class="muted small">Predictions are directional estimates from recent trends, not guarantees. Sentinel never terminates anything without your confirmation.</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="dialog">
+    <h3 id="m-title"></h3>
+    <p id="m-body"></p>
+    <p id="m-warn" class="warn">Unsaved work in that program may be lost.</p>
+    <div class="row">
+      <button id="m-cancel">Cancel</button>
+      <button id="m-ok" class="danger">Confirm</button>
+    </div>
+  </div>
+</div>
+<script src="util.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
