@@ -158,6 +158,17 @@ class ProcessScanner:
         return out
 
 
+def is_elevated() -> bool:
+    """True when running as root (POSIX) or an elevated Administrator (Windows)."""
+    try:
+        if IS_WINDOWS:
+            import ctypes
+            return bool(ctypes.windll.shell32.IsUserAnAdmin())
+        return os.geteuid() == 0
+    except Exception:
+        return False
+
+
 def current_user() -> Optional[str]:
     try:
         return psutil.Process().username()

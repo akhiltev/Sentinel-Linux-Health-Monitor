@@ -211,8 +211,10 @@ class Engine:
                 else:
                     o["note"] = f"Browser {kind} process."
                 if not info["port"]:
-                    o["note"] += (" Start the browser with --remote-debugging-port"
-                                  "=9222 to see and close individual tabs.")
+                    o["note"] += (" To see and close individual tabs, start the "
+                                  "browser with --remote-debugging-port=9222 "
+                                  "--user-data-dir=<a separate folder> "
+                                  "(required since Chrome 136).")
 
     @staticmethod
     def _what_if_text(o: Dict, wi: Dict, base_eta: Optional[float]) -> str:

@@ -7,7 +7,8 @@ deliberately honest about what it can and cannot know:
 
   * It always identifies the *kind* of process (renderer, GPU, extension,
     utility) from the command line.
-  * If the browser was started with ``--remote-debugging-port=PORT`` it can
+  * If the browser was started with ``--remote-debugging-port=PORT`` (plus
+    ``--user-data-dir=<dir>``, which Chrome 136+ requires) it can
     list the real open tabs (title + URL) and close ONE tab without touching
     the others, using the local HTTP endpoint ``/json/close/<id>``.
   * Killing a renderer PID closes every tab hosted by it (Chrome shows

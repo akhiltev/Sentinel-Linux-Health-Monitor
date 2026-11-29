@@ -34,6 +34,12 @@ PROTECTED_LINUX = {
     "networkmanager", "systemd-logind", "systemd-journald", "udevd",
     "systemd-udevd", "login", "bash", "zsh", "sh", "fish", "tmux", "screen",
     "gdm", "lightdm", "sddm", "pulseaudio", "pipewire", "wireplumber",
+    "dockerd", "containerd", "containerd-shim", "cron", "crond", "atd",
+    "rsyslogd", "systemd-resolved", "systemd-timesyncd", "systemd-networkd",
+    "polkitd", "agetty", "getty", "mysqld", "mariadbd", "postgres",
+    "nginx", "apache2", "httpd", "cupsd", "avahi-daemon", "wpa_supplicant",
+    "dhclient", "chronyd", "ntpd", "snapd", "rpcbind", "auditd", "irqbalance",
+    "gnome-session-binary", "gnome-terminal-server", "konsole", "xterm",
 }
 
 

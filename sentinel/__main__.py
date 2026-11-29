@@ -10,6 +10,7 @@ import sys
 import time
 import webbrowser
 
+from .collector import is_elevated
 from .config import Config
 from .engine import Engine
 from .predict import fmt_duration
@@ -47,7 +48,14 @@ def main() -> None:
                     help="never terminate anything; log what would happen")
     ap.add_argument("--cli", action="store_true", help="terminal output only")
     ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--allow-root", action="store_true",
+                    help="allow running as root/Administrator (not recommended)")
     a = ap.parse_args()
+
+    if is_elevated() and not a.allow_root:
+        sys.exit("Refusing to run as root/Administrator: Sentinel could then "
+                 "terminate system services. Run as a normal user, or pass "
+                 "--allow-root (or --dry-run with --allow-root) to override.")
 
     cfg = Config(port=a.port, interval=a.interval, dry_run=a.dry_run)
     engine = Engine(cfg)

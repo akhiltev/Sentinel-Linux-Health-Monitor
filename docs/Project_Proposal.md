@@ -44,7 +44,7 @@ This project proposes **Sentinel**, a lightweight monitoring framework that samp
 
 ## 2. Project Scope
 
-The MVP covers a single machine running Linux or Windows. It monitors five indicators: available memory, swap usage, CPU temperature, free disk space and CPU load. For each one it logs periodic readings, fits a rolling linear trend, and reports a time-to-threshold range, or states honestly that the metric is stable, too noisy to predict, or lacks data. A per-process tracker detects processes with sustained CPU use or growing memory and ranks them by their contribution to the trend. For Chromium-based browsers it identifies the process type and, when the browser is started with a remote-debugging port, lists real tabs so a single tab can be closed. Termination is always user-confirmed, restricted by a protected-process list and user ownership, and recorded in an audit log. The project does not aim to be an enterprise monitoring suite: it excludes multi-node monitoring, authentication and cloud observability. Disk SMART trend analysis and remote (server-side) termination are listed as future work.
+The MVP covers a single machine running Linux or Windows. It monitors five indicators: available memory, swap usage, CPU temperature, free disk space and CPU load. For each one it logs periodic readings, fits a rolling linear trend, and reports a time-to-threshold range, or states honestly that the metric is stable, too noisy to predict, or lacks data. A per-process tracker detects processes with sustained CPU use or growing memory and ranks them by their contribution to the trend. For Chromium-based browsers it identifies the process type and, when the browser is started with a remote-debugging port and a separate user-data directory, lists real tabs so a single tab can be closed. Termination is always user-confirmed, restricted by a protected-process list and user ownership, and recorded in an audit log. The project does not aim to be an enterprise monitoring suite: it excludes multi-node monitoring, authentication and cloud observability. Disk SMART trend analysis and remote (server-side) termination are listed as future work.
 
 ## 3. Addressed the Problem: Targeted Applications
 
@@ -67,7 +67,7 @@ The prediction method is deliberately simple, explainable statistics instead of 
 ## 6. Required Tools
 
 - Python 3 with `psutil` (cross-platform process, memory, disk and sensor access); standard-library `http.server`, `unittest`, `json`
-- Linux: `/proc` and `/sys` (read through psutil); `smartctl`, Bash wrappers, cron/systemd timers and `awk` log analysis are planned (see Future Work)
+- Linux: `/proc` and `/sys` (read through psutil); Bash launcher (`sentinel.sh`), `awk` trend report (`trend.sh`) and a systemd user unit; `smartctl` is planned (see Future Work)
 - Windows: PowerShell / CIM (`Win32_PerfFormattedData_Counters_ThermalZoneInformation`) for temperature
 - Chrome DevTools HTTP endpoint (`/json/list`, `/json/close/<id>`) for per-tab listing and closing
 - HTML5 / CSS3 / JavaScript with a Canvas chart (no external libraries, works offline)
@@ -118,4 +118,5 @@ The page makes no decisions of its own. The server checks the same safety rules 
 6. Netdata Documentation, https://learn.netdata.cloud/
 7. sysstat (sar) Documentation, https://github.com/sysstat/sysstat
 8. Python `http.server` Documentation, https://docs.python.org/3/library/http.server.html
+
 

@@ -1,0 +1,15 @@
+# Install: copy to ~/.config/systemd/user/ and run
+#   systemctl --user daemon-reload && systemctl --user enable --now sentinel.service
+# Edit WorkingDirectory/ExecStart to your install path. Runs as your own user.
+[Unit]
+Description=Sentinel predictive health monitor
+After=network.target
+
+[Service]
+WorkingDirectory=%h/Sentinel-Linux-Health-Monitor
+ExecStart=%h/Sentinel-Linux-Health-Monitor/scripts/sentinel.sh --no-browser
+Restart=on-failure
+Nice=10
+
+[Install]
+WantedBy=default.target
